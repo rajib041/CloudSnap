@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+
+coverage/
+*.log
+.github/modernize/.runtime/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

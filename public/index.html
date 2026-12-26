@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio · Photo library</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/library.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="m5 20 9-9q1-1 2 0l5 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8M12 21V11m-4 4 4-4 4 4"/></symbol>
+</svg>
+<header><div class="wrap row">
+  <div class="brand"><span><svg><use href="#photo"/></svg></span>Folio</div>
+  <button class="primary create"><svg><use href="#plus"/></svg>New post</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Photo library</h1>
+    <p>Your photos and captions, all in one place.</p>
+  </section>
+  <div class="toolbar row">
+    <h2><span id="heading">All posts</span> <span id="count" hidden></span></h2>
+    <div class="controls">
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" placeholder="Search captions" aria-label="Search captions">
+      </label>
+      <label class="sort">
+        <select id="sort" aria-label="Sort by date"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+  </div>
+  <section id="status" aria-live="polite">
+    <div class="stack"><svg><use href="#photo"/></svg></div>
+    <h3 id="headline">Loading posts…</h3>
+    <button id="action" hidden>Try again</button>
+  </section>
+  <div id="gallery"></div>
+  <!-- JavaScript makes one copy of this card for each post. -->
+  <template id="postCard">
+    <button class="card">
+      <img loading="lazy" alt="">
+      <span></span>
+      <small></small>
+    </button>
+  </template>
+</main>
+<dialog id="composer" aria-labelledby="newTitle">
+  <div class="row"><h2 id="newTitle">New post</h2><button class="icon" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <form>
+    <label id="drop">
+      <input id="image" type="file" name="image" accept="image/*" required aria-label="Choose image">
+      <img id="preview" alt="Selected image" hidden>
+      <svg><use href="#cloud"/></svg>
+      <strong>Choose an image</strong><small>or drag and drop it here</small>
+    </label>
+    <label for="caption">Caption</label>
+    <textarea id="caption" name="caption" placeholder="Write a caption…" required rows="3"></textarea>
+    <p role="alert" id="error"></p>
+    <button class="primary" type="submit">Create post</button>
+  </form>
+</dialog>
+<dialog id="viewer" aria-label="Post details">
+  <button class="icon" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <img alt="">
+  <div><p></p><small></small></div>
+</dialog>
+<div role="status" id="toast" hidden>Post created</div>
+</body>
+</html>
